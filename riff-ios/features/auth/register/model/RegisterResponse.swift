@@ -7,12 +7,16 @@
 
 import SwiftUI
 
-struct RegisterResponse: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-    }
-}
+// MARK: - RegisterResponseModel.swift
 
-#Preview {
-    RegisterResponse()
+struct RegisterResponseModel: Decodable {
+    let email:    String
+    let fullName: String
+    let username: String
+    
+    enum CodingKeys: String, CodingKey {
+        case email
+        case fullName = "full_name"
+        case username
+    }
 }

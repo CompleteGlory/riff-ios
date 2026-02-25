@@ -7,12 +7,11 @@
 
 import SwiftUI
 
-struct RegisterRequestModel: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-    }
-}
+// MARK: - RegisterRequestModel.swift
 
-#Preview {
-    RegisterRequestModel()
+struct RegisterRequestModel: Encodable {
+    let email:     String
+    let password:  String
+    let full_name: String
+    let username:  String
 }

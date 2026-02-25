@@ -5,14 +5,21 @@
 //  Created by Magd on 25/02/2026.
 //
 
+// MARK: - NetworkConstants.swift
+
 import SwiftUI
 
-struct NetworkConstants: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+enum NetworkConstants {
+    static let baseURL = "http://192.168.20.222:3000"
+    
+    enum Auth {
+        static let signUp   = "/api/auth/sign-up"
+        static let login    = "/api/auth/log-in"
+        static let refresh  = "/api/auth/refresh"
     }
 }
 
-#Preview {
-    NetworkConstants()
+enum SharedPrefKeys {
+    static let userToken    = "userToken"
+    static let refreshToken = "refreshToken"
 }

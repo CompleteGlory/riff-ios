@@ -7,12 +7,24 @@
 
 import SwiftUI
 
-struct NetworkResponse: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-    }
-}
+// MARK: - NetworkError.swift
 
-#Preview {
-    NetworkResponse()
+enum NetworkError: LocalizedError {
+    case invalidURL
+    case noData
+    case decodingError
+    case serverError(Int)
+    case unauthorized
+    case unknown(String)
+    
+    var errorDescription: String? {
+        switch self {
+        case .invalidURL:          return "Invalid URL"
+        case .noData:              return "No data received"
+        case .decodingError:       return "Failed to decode response"
+        case .serverError(let c):  return "Server error: \(c)"
+        case .unauthorized:        return "Session expired, please log in again"
+        case .unknown(let msg):    return msg
+        }
+    }
 }
